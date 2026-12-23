@@ -54,7 +54,7 @@ jobs:
 
       - name: Create Pull Request.
         if: steps.check-updates.outputs.updates_available == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: 'chore(deps): update base image dependencies'
@@ -79,7 +79,7 @@ jobs:
           labels: dependencies,automated,docker
 
       - name: Send notification to Discord.
-        uses: sarisia/actions-status-discord@74e2ad0c4e57ca8b9ba6aee75d5a7841497bbb87 # v1.16.1
+        uses: sarisia/actions-status-discord@6503b7955d5dbd166d3800b17ebdb5e0cb965443 # v1.17.1
         if: always()
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
